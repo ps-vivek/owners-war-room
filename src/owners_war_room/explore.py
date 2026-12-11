@@ -1,5 +1,6 @@
 import nflreadpy as nfl
 import polars as pl
+from owners_war_room.analytics import offensive_plays
 
 plays = nfl.load_pbp(seasons=2025)
 
@@ -8,7 +9,7 @@ print("First columns:", plays.columns[:20])
 
 packers = plays.filter(pl.col("posteam") == "GB")
 
-print("Packers offensive plays:", packers.height)
+print("Packers rows:", packers.height)
 print(
     packers.select(
         "week",
@@ -27,7 +28,7 @@ print(
     .sort("len", descending=True)
 )
 
-offense = packers.filter(pl.col("play_type").is_in(["pass", "run"]))
+offense = offensive_plays(plays,"GB")
 
 print("Offensive plays:", offense.height)
 print(offense.group_by("down").len().sort("down"))
