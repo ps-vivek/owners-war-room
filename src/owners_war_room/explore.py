@@ -1,8 +1,9 @@
 import nflreadpy as nfl
 import polars as pl
+from owners_war_room.data import load_plays
 from owners_war_room.analytics import offensive_plays
 
-plays = nfl.load_pbp(seasons=2025)
+plays = load_plays(2025)
 
 print("All plays:", plays.shape)
 print("First columns:", plays.columns[:20])

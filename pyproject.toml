@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-owners-war-room = "owners_war_room:main"
+owners-war-room = "owners_war_room.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
