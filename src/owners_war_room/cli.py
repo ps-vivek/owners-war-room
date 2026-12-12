@@ -5,12 +5,16 @@ from owners_war_room.data import load_plays
 
 app = typer.Typer(help="Owner's War Room scouting tools.")
 
+
 @app.callback()
 def main() -> None:
     """Owner's War Room scouting tools."""
 
+
 @app.command()
-def tendencies(team: str = "GB", season: int = 2025, down: int = 3) -> None:
+def tendencies(
+    team: str = "GB", season: int = 2025, down: int = 3, evidence: bool = False
+) -> None:
     result = down_tendency(load_plays(season), team.upper(), down)
 
     typer.echo(f"{result.team} {season}, down {result.down}: {result.plays} plays")
@@ -22,3 +26,14 @@ def tendencies(team: str = "GB", season: int = 2025, down: int = 3) -> None:
             f"{row.distance}: {row.plays} plays, "
             f"{row.pass_rate:.1%} pass, {row.mean_epa:+.3f} EPA"
         )
+        typer.echo("\nField position:")
+    for field_row in result.by_field_position:
+        typer.echo(
+            f"{field_row.zone}: {field_row.plays} plays, "
+            f"{field_row.pass_rate:.1%} pass, {field_row.mean_epa:+.3f} EPA"
+        )
+
+    if evidence:
+        typer.echo(f"\nEvidence ({len(result.evidence)} plays):")
+        for play in result.evidence:
+            typer.echo(f"{play.game_id} play {play.play_id}")
