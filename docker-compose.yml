@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    container_name: owners-war-room-db
+    environment:
+      POSTGRES_USER: owners
+      POSTGRES_PASSWORD: owners_dev_password
+      POSTGRES_DB: owners_war_room
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U owners -d owners_war_room"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

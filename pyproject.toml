@@ -8,9 +8,12 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "nflreadpy>=0.1.5",
     "polars>=2.2.0",
+    "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
+    "sqlalchemy>=2.1.10",
     "typer>=0.29.3",
 ]
 
