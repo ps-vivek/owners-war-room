@@ -2,7 +2,13 @@ import typer
 
 from owners_war_room.analytics import down_tendency
 from owners_war_room.data import load_plays
-from owners_war_room.ingest import ingest_games, ingest_plays
+from owners_war_room.ingest import (
+    ingest_depth_charts,
+    ingest_games,
+    ingest_injuries,
+    ingest_plays,
+    ingest_rosters,
+)
 
 app = typer.Typer(help="Owner's War Room scouting tools.")
 
@@ -43,4 +49,8 @@ def tendencies(
 def ingest(season: int = 2025) -> None:
     ingest_games(season)
     ingest_plays(season)
+    ingest_injuries(season)
+    ingest_rosters(season)
+    ingest_depth_charts(season)
     typer.echo(f"Season {season} ingested.")
+

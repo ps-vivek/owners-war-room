@@ -1,8 +1,14 @@
 import polars as pl
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
-from owners_war_room.data import load_games, load_plays, load_injuries, load_rosters, load_depth_charts
-from owners_war_room.db import engine, games, plays, injuries, rosters, depth_charts
+from owners_war_room.data import (
+    load_depth_charts,
+    load_games,
+    load_injuries,
+    load_plays,
+    load_rosters,
+)
+from owners_war_room.db import depth_charts, engine, games, injuries, plays, rosters
 
 
 def ingest_games(season: int) -> int:
